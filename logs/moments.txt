@@ -1,0 +1,12 @@
+initial 68
+after second moments 8
+cubic 3 4 residual 1 imbalance 1
+cubic 6 0 residual 4 imbalance 1
+cubic 4 6 residual 0 imbalance -3
+cubic 4 4 residual 4 imbalance 1
+cubic 5 5 residual 5 imbalance 1
+cubic 1 0 residual 3 imbalance -3
+cubic 2 5 residual 3 imbalance 1
+cubic 3 6 residual 4 imbalance 1
+after cubic test 1 [[(0, 0), (0, 1), (1, 0), (2, 2), (2, 3), (4, 1), (5, 0)]]
+after checkerboard 0

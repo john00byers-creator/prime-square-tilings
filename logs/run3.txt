@@ -1,0 +1,5 @@
+Side 3, profiles 3
+copies 1 multisets 7 stored 4
+copies 2 multisets 7 stored 5
+1 [1,1,1] [1,1,1]
+t 1 directed 3 reciprocal 1

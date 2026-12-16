@@ -1,0 +1,8 @@
+side 7 profiles 471
+3 records 15025 candidate edges 146
+reciprocal [1 1 0 2 1 2 ][1 1 2 3 ]
+reciprocal [1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 ]
+2 records 7188 candidate edges 86
+reciprocal [1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 ]
+1 records 2022 candidate edges 169
+reciprocal [1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 ]

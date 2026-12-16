@@ -1,0 +1,25 @@
+Side 13, profiles 1352539
+copies 1 multisets 5200287 stored 2600605
+copies 2 multisets 16446942 stored 9519112
+copies 3 multisets 46057046 stored 23029258
+copies 4 multisets 111495855 stored 57884294
+copies 5 multisets 218638208 stored 109319918
+copies 6 multisets 320733731 stored 162783099
+copies 7 multisets 318296977 stored 159149137
+copies 8 multisets 188875391 stored 95718677
+copies 9 multisets 59159016 stored 29579710
+copies 10 multisets 8289445 stored 4314371
+copies 11 multisets 325144 stored 162577
+copies 12 multisets 4738 stored 3244
+1 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 1 directed 2878 reciprocal 1
+2 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 2 directed 985 reciprocal 1
+3 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 3 directed 3238 reciprocal 1
+4 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 4 directed 1750 reciprocal 1
+5 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 5 directed 3668 reciprocal 1
+6 [1,1,1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1,1,1]
+t 6 directed 3544 reciprocal 1

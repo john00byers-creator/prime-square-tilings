@@ -1,0 +1,2 @@
+corner tile 11 x 1 2047
+side 11 rooted 44494 checked 22632 cover nodes 70620 successes 1

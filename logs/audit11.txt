@@ -1,0 +1,11 @@
+side 11 profiles 92503
+5 records 17090105 candidate edges 1557
+reciprocal [1 1 1 1 1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 1 1 1 1 ]
+4 records 10085976 candidate edges 952
+reciprocal [1 1 1 1 1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 1 1 1 1 ]
+3 records 3803606 candidate edges 1310
+reciprocal [1 1 1 1 1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 1 1 1 1 ]
+2 records 1158243 candidate edges 625
+reciprocal [1 1 1 1 1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 1 1 1 1 ]
+1 records 354630 candidate edges 1161
+reciprocal [1 1 1 1 1 1 1 1 1 1 1 ][1 1 1 1 1 1 1 1 1 1 1 ]

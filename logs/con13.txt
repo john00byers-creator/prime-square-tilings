@@ -1,0 +1,2 @@
+corner tile 13 x 1 8191
+side 13 rooted 548090 checked 264637 cover nodes 630256 successes 1

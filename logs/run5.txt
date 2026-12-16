@@ -1,0 +1,9 @@
+Side 5, profiles 37
+copies 1 multisets 121 stored 63
+copies 2 multisets 239 stored 147
+copies 3 multisets 235 stored 119
+copies 4 multisets 66 stored 43
+1 [1,1,1,1,1] [1,1,1,1,1]
+t 1 directed 33 reciprocal 1
+2 [1,1,1,1,1] [1,1,1,1,1]
+t 2 directed 23 reciprocal 1

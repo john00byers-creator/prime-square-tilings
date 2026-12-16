@@ -1,0 +1,5 @@
+side 5 profiles 37
+2 records 474 candidate edges 23
+reciprocal [1 1 1 1 1 ][1 1 1 1 1 ]
+1 records 187 candidate edges 33
+reciprocal [1 1 1 1 1 ][1 1 1 1 1 ]

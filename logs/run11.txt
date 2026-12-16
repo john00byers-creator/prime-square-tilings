@@ -1,0 +1,21 @@
+Side 11, profiles 92503
+copies 1 multisets 352705 stored 176478
+copies 2 multisets 1079047 stored 627007
+copies 3 multisets 2746885 stored 1373630
+copies 4 multisets 5661085 stored 2956482
+copies 5 multisets 8715769 stored 4358076
+copies 6 multisets 8374336 stored 4283747
+copies 7 multisets 4424891 stored 2212545
+copies 8 multisets 1056721 stored 550357
+copies 9 multisets 79196 stored 39604
+copies 10 multisets 1925 stored 1328
+1 [1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1]
+t 1 directed 1161 reciprocal 1
+2 [1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1]
+t 2 directed 625 reciprocal 1
+3 [1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1]
+t 3 directed 1309 reciprocal 1
+4 [1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1]
+t 4 directed 947 reciprocal 1
+5 [1,1,1,1,1,1,1,1,1,1,1] [1,1,1,1,1,1,1,1,1,1,1]
+t 5 directed 1544 reciprocal 1
