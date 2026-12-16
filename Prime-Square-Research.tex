@@ -1,0 +1,223 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.95in,bottom=0.94in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{04635D}
+\definecolor{ink}{HTML}{173047}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Line counts in tilings of prime squares},pdfauthor={ChatGPT, research draft for review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily 16 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Line counts in tilings of prime squares}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{5pt}}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rev}{^{\mathrm{rev}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\det}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\bx}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\ttl{Line counts in tilings of prime squares}
+\textit{A projection obstruction and computer-assisted results for small prime sides}
+
+\hd{1 \quad Question and findings}
+Let $p$ be an odd prime. Divide the board $\{0,\ldots,p-1\}^2$ into $p$ congruent sets of $p$ cells. A copy may be translated, rotated through multiples of $90^\circ$, or reflected. The cells of a tile may be disconnected. Andrew Young's conjecture [1] says the only possible shape is a straight $1\times p$ bar.
+
+\bx{Finite result.} The only possible shape is the bar for every odd prime $p\le 13$. For $p=17$ and $19$ we give a separate computer-assisted check with the extra assumption that the tile is connected through shared edges. The unrestricted conjecture for larger primes remains unresolved here.
+
+\bx{Restrictions for every odd prime.} Record the number of cells in each column of the tile from the first occupied column to the last, including zeros. Do the same for rows. Write $X,Y$ for these two lists and $w,h$ for their lengths. Any counterexample must satisfy all of the following.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item[$\bullet$] Neither list reads the same in both directions. Even the differences between each list and its reverse cannot agree up to a shift and overall sign.
+\item[$\bullet$] The bounding rectangle satisfies $w+h\le (3p+1)/2$.
+\item[$\bullet$] Either both $x+y$ and $x-y$ take every value modulo $p$ once on the tile, or neither does.
+\item[$\bullet$] There is a single line in $\F^2$ containing the signed count vectors of \emph{all} one-dimensional coverings built from these profiles. This line through the origin is neither an axis nor a diagonal. Section 3 states a stronger polynomial version.
+\end{itemize}
+These profile tests can exclude even tiles with no geometric symmetry. For instance the five-cell set $\{(0,0),(0,1),(1,0),(2,1),(2,3)\}$ has column counts $(2,1,2)$ but no nonidentity square-grid symmetry up to translation.
+
+\hd{What these results build on}
+Jandhyala [2] used tile polynomials to study two orientations. Yun [3] gave the general orientation determinant test and several of its consequences, including the rotation-only result for $p\equiv3\pmod4$. These results predate this draft. We use a small part of that argument on page 2. The rest studies the actual line counts, which retain information lost when one counts orientations alone.
+
+This is an AI-generated research draft for checking. No claim of priority, peer review or formal verification is made. The accompanying archive contains source code and run logs. The argument does not assume any search beyond the ranges stated above.
+
+\newpage
+\ttl{2 \quad From the board to four equations}
+\bx{A preliminary exclusion [3].} In a tiling by a nonbar, some copies interchange the axes and some do not. The same holds for the two diagonal directions, considered as undirected lines.
+
+\textit{Proof.} Otherwise, after choosing one copy as reference, the linear parts belong to the group $G$ of four independent sign changes in the appropriate orthogonal basis. This is a Klein four-group. Center the board at the origin. Encode each cell $(i,j)$ as $x^iy^j$ and sum over the cells of a shape. In the Laurent ring $\Z[x^{\pm1},y^{\pm1}]$ the board polynomial $B$ is a monomial times $Q(x)Q(y)$, where
+\[
+ Q(z)=1+z+\cdots+z^{p-1}.
+\]
+These two factors are prime by cyclotomic irreducibility. Neither divides the reference polynomial $F$. For example, divisibility by $Q(x)$ would make every nonempty row a full row, since its translated polynomial has degree at most $p-1$ and coefficients in $\{0,1\}$. One full row uses all $p$ cells.
+
+Let $U_g$ sum the translation monomials for copies of orientation $g$. Apply every $a\in G$ to $\sum_g U_g(gF)=B$. In the resulting system for the polynomials $bF$, the matrix has entries $M_{a,b}=a(U_{a^{-1}b})$. The adjugate gives $B\mid (\det M)F$, hence $B\mid\det M$. At $(1,1)$ this requires $p^2\mid\det M(1,1)$. We may take $G$ to be just the subgroup generated by the used orientations, including the identity. Its sign characters diagonalize $M(1,1)$, giving the sums $\sum_g U_g(1,1)\chi(g)$. The trivial sum is $p$. For every nontrivial character both signs occur, so the sum is odd and strictly between $-p$ and $p$. This contradicts the required divisibility.\hfill$\square$
+
+\hd{The profile equations}
+A profile $X=(x_0,\ldots,x_{w-1})$ also denotes $X(z)=\sum_i x_i z^i$, and $X\rev(z)=z^{w-1}X(1/z)$. Put
+\[
+ V=(X,X\rev,Y,Y\rev)^T,\qquad A(z)V(z)=pQ(z)\one. \tag{1}
+\]
+The four rows count board columns from each end, then rows from each end. Each copy contributes one term $z^j V_k$, where $j$ is its initial offset and $k$ selects its profile and direction. Thus $A$ has nonnegative integer polynomial entries. The first two columns have degree at most $p-w$ and the last two at most $p-h$, since copies cannot cross the board boundary.
+
+The four profiles cannot all be $Q$. Then every tile spans both board dimensions and can only be moved by a symmetry about the center. As some tile covers the central cell, all would cover it. This argument excludes any shape spanning both dimensions.
+
+\newpage
+\ttl{3 \quad A restriction on all profile relations}
+Let $m$ copies contribute $X$ or $X\rev$ in the first row of (1), and write $n=p-m$. Both are positive by Section 2. In the first and third rows, count each forward occurrence positively and each reversed occurrence negatively, ignoring offsets. Denote these two signed count vectors by $(a,b)$ and $(c,d)$, with $X$ counted first. At $z=1$, sums and differences of the paired coordinates split $A(1)$ into two blocks
+\[
+ E=\begin{pmatrix}m&n\\n&m\end{pmatrix},\qquad
+ S=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+Indeed reversing a scan interchanges the forward and backward counts. Thus $\det A(1)=p(m-n)\det S$. Since $a,d$ have parity $m$ and $b,c$ parity $n$, $\det S$ is odd. Also $|\det S|\le m^2+n^2<p^2$.
+
+\bx{Divisibility.} Some entry of $V$ is coprime to $pQ$ in $\Z[z]$. Take a profile different from $Q$. Its coefficients sum to $p$, with at least two positive entries, and its degree is at most $p-1$. The adjugate of (1) then gives $pQ\mid\det A$. Consequently
+\[
+ p\mid\det S,\quad p^2\nmid\det S,\qquad
+ p-1\le\deg\det A\le 4p-2(w+h).
+\]
+This proves the bounding rectangle inequality. Modulo $p$, $S$ has rank one. Its kernel contains no coordinate axis since each column has an odd entry of magnitude below $p$. It contains neither diagonal. Otherwise $S(1,\pm1)^T$ has two odd components divisible by $p$ of magnitude at most $p$, so both have magnitude $p$. Every orientation then maps that signed diagonal vector to the same vector, contrary to Section 2.
+
+\hd{An invariant of the profiles}
+For \emph{any} integer polynomial row $R$ with $R V\in pQ\,\Z[z]$, define
+\[
+ D(R)=(R_1(1)-R_2(1),\ R_3(1)-R_4(1)).
+\]
+\bx{Claim.} Modulo $p$, $D(R)$ belongs to the row space of $S$.
+
+Replace row $i$ of $A$ with $R$. The new right side still has every entry divisible by $pQ$, so the same adjugate argument forces its determinant at 1 to be divisible by $p^2$. The old determinant has exactly two factors of $p$. The quotient of these determinants is entry $i$ of $R(1)A(1)^{-1}$. For all four choices it has denominator prime to $p$ after cancellation. Taking paired differences shows that $D(R)S^{-1}$ also has denominators prime to $p$. Multiplying by $S$ and reducing modulo $p$ proves the claim.\hfill$\square$
+
+\newpage
+\ttl{4 \quad Consequences and diagonal counts}
+\hd{Asymmetry without geometric assumptions}
+The line in Section 3 is determined by the profiles alone. The two original covering rows belong to the allowed relations and their signed vectors span that line. Thus any other way to cover the board counts in one dimension with these profiles must give a vector on the same line. This remains true even if that one-dimensional covering could never be realized as part of a tiling.
+
+If $X=X\rev$, the row $R=(1,-1,0,0)$ would give $(2,0)$, impossible because the row space is perpendicular to a kernel with both coordinates nonzero. The same proof applies to $Y$. More generally, if for nonnegative integers $i,j$ one had
+\[
+ z^i(X-X\rev)=\pm z^j(Y-Y\rev),
+\]
+then $D(R)=(2,\mp2)$ for the corresponding relation, again impossible since the kernel avoids both diagonals. In particular $X$ and $Y$ cannot coincide up to reversal. These tests use only the two lists.
+
+Let $u$ be the column vector obtained by summing the position vectors of the $p$ cells of the reference tile. Reducing modulo $p$ removes the contribution of every translation. Summing over the board gives $Su=0$ in $\F^2$. Thus the centroid either has two integer coordinates or has no integer among its coordinates, their sum and their difference. If $u\ne0$ modulo $p$, it determines the kernel line directly.
+
+\hd{The same argument on diagonal lines}
+Use the coordinates $x+y$ and $x-y$. Let $U,W$ be the corresponding profiles, each indexed starting at its minimum, of lengths $r,s$. The signed permutations of the square act by signed permutations on these coordinates as well. Each board profile now has polynomial $Q^2$, with length $2p-1$.
+
+If at least one of $U,W$ fails to cover all residue classes modulo $p$ exactly once, it is coprime to $Q^2$. Indeed, fold its exponents modulo $p$. Vanishing at a primitive $p$th root would make the folded polynomial a multiple of $Q$, necessarily $Q$ itself because its coefficients sum to $p$. The four equations, determinant argument and row replacement proof therefore apply with $Q^2$ in place of $pQ$. For the diagonal version of the kernel argument, the two diagonal vectors in the new basis correspond to the original coordinate axes, already covered by Section 2. We obtain
+\[
+ 2p-2\le 2(2p-1-r)+2(2p-1-s),\qquad r+s\le 3p-1.
+\]
+The same asymmetry restrictions hold for $U,W$. In fact, one uniform folded profile forces the other to be uniform. Evaluate the four equations at a primitive $p$th root $\zeta$. The uniform pair of forward and reversed entries vanishes. If the other pair is nonzero, its two columns of the coefficient matrix at $\zeta$ are dependent. All their two-row minors then vanish at $\zeta$, hence are divisible by $Q$ and vanish modulo $p$ at 1. This is impossible. At 1 the sum of the two columns is nonzero modulo $p$ in the even block, and their difference is nonzero in the odd block because neither column of the signed matrix vanishes. Thus the columns are independent. When both profiles fold uniformly, both coordinate sums vanish modulo $p$ by invertibility of 2.
+
+\newpage
+\ttl{5 \quad An exhaustive test with gaps allowed}
+For each odd prime tested, enumerate lists of length $2$ through $p$ with positive endpoints, nonnegative interior entries and total $p$. Keep one of each reversal pair. No connectivity assumption enters here. A list of length one would already force a bar.
+
+For profile $X$, let $L_k(X)$ be the set of sums of $k$ shifted, possibly reversed copies of $X$, padded to length $p$. Repetitions are allowed. Discard a sum if any coordinate exceeds $p$. For $1\le t\le (p-1)/2$, draw a directed edge $X\to Y$ when
+\[
+ \exists\,u\in L_t(X),\ v\in L_{p-t}(Y)\quad\text{with}\quad u+v=p\one.
+\]
+A tiling by a nonbar must yield \emph{both} $X\to Y$ and $Y\to X$ for the same $t$. Indeed, copies projecting to $X$ in the first direction project to $Y$ in the second, and conversely. Take $t=\min(m,p-m)$, which is positive by Section 2. A loop counts as both edges.
+
+\hd{Exact results}
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$p$ & Profiles & Sums visited & Extra pairs & Directed edges, in increasing $t$\\
+\midrule
+3 & 3 & 14 & 0 & 3\\
+5 & 37 & 661 & 0 & 33, 23\\
+7 & 471 & 24,235 & 1 & 169, 86, 146\\
+11 & 92,503 & 32,492,560 & 0 & 1161, 625, 1309, 947, 1544\\
+13 & 1,352,539 & 1,293,522,780 & 0 & 2878, 985, 3238, 1750, 3668, 3544\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The count of sums includes distinct multisets giving the same sum, over $1\le k<p$, before reflecting the board. Extra pairs count unordered reciprocal pairs beyond the uniform loop, summed over $t$.}
+
+For every $p,t$ the all-ones profile paired with itself survives. It is impossible in two dimensions by the center-cell argument on page 2. For $p=3,5,11,13$ this finishes the proof, subject to the exhaustive computation.
+
+For $p=7$ and $t=3$ the one additional pair, up to order and reversal, is
+\[
+ (2,1,2,0,1,1)\qquad\text{and}\qquad (3,2,1,1).
+\]
+Choose the occupied rows of each column according to the first list and retain exactly the prescribed row sums. This gives 68 cell sets. For each, generate all legal placements under the eight symmetries and translations. Recursively cover the first uncovered cell with each compatible placement. No set tiles. The extra pair demonstrates why reciprocal edges alone cannot certify a tiling.
+
+\newpage
+\ttl{6 \quad A second way to rule out the extra pair}
+For side 7, the only extra pair on page 5 can also be ruled out using moments. This illustrates how the line from Section 3 can constrain a two-dimensional tile even when the profiles pass the coverage test.
+
+\hd{Second and third moments for any odd prime}
+All sums in this argument are over the cells of a tile, modulo $p$. Assume both coordinate sums vanish. Then translations leave the three second moments unchanged, since the tile has $p$ cells. We must have
+\[
+ \sum x^2=\sum y^2,\qquad \sum xy=0.
+\]
+Indeed, the sums of $x^2-y^2$ and $xy$ over the board vanish modulo $p$. Each polynomial is preserved or negated under a signed coordinate permutation. For either polynomial the signed number of copies is odd with magnitude less than $p$, by mixing of the axes for the first and of diagonal directions for the second. So the two tile sums of these polynomials vanish.
+
+Define the vector
+\[
+ H=\left(\sum(x^3-3xy^2),\ \sum(y^3-3yx^2)\right)^T.
+\]
+Translations leave $H$ unchanged. In the first component, translating by $(a,b)$ adds quadratic terms $3a(x^2-y^2)-6bxy$ and terms of degree at most one, all with zero sum. Swap the coordinates for the other component. Under each signed coordinate permutation $H$ transforms just like a point, by inspection. Its board sum vanishes by central symmetry modulo $p$. Thus $SH=0$, and Section 3 implies $D(R)H=0$ for every allowed relation $R$.
+
+\hd{Applying the test at side 7}
+For the displayed $X,Y$ on page 5 one checks the identity
+\[
+ (2+z)X + Y + (z+2z^3)Y\rev=7Q.
+\]
+It supplies $D(R)=(3,-2)$ without knowing the actual orientations. Both first moments are zero modulo 7 and the pure second moments are both 1. Among the 68 sets, only eight have $\sum xy=0$. Of these, just one satisfies $3H_1-2H_2=0$. Its cells are
+\[
+ (0,0), (0,1), (1,0), (2,2), (2,3), (4,1), (5,0).
+\]
+Two are on one checkerboard color and five on the other. All congruent copies have imbalance $\pm3$, which cannot sum to the board imbalance of one. This eliminates the last set. The short script \texttt{moments.py} verifies the counts.
+
+\newpage
+\ttl{7 \quad Checking the computation}
+\hd{Exact search and separate audit}
+\texttt{margins.cpp} enumerates the profiles and then the multisets in nondecreasing order of placement index. All summands are nonnegative, so pruning on overflow is safe. Store the lexicographically smaller of a sum and its reverse (using a fixed reading order), by discarding the other representative. Reflection of every summand guarantees that the retained representative occurs. Match small-side sums against reversed complements of retained large-side sums. Complement reverses the order, so this preserves all matches. The total $tp$ recovers the omitted last entry. Buckets only partition the computation. Equality uses the complete key within each bucket.
+
+\texttt{audit.cpp} uses byte vectors, keeps both board directions and compares 42-bit signatures. Matching signatures give a superset of the true edges. Equal vectors always have equal signatures. \texttt{resolve.py} checks each surviving reciprocal pair exactly by filling the leftmost positive residual count. Each next contributing profile must start there because its first entry is positive. At $p=13$ two additional loops from collisions disappear under this check. The two implementations agree on every reciprocal pair up to reversal. The 68-set test is in \texttt{seven.py}.
+
+\hd{A separate search for edge-connected tiles}
+\texttt{connected.cpp} grows the tile containing the lower left cell by adding edge neighbors. At each node it chooses the first neighbor belonging to the desired final shape in a fixed frontier order, excluding earlier candidates in that branch. Every connected extension must use a frontier cell. This accounts for every corner shape exactly once before filtering.
+
+Transpose the entire board if needed so that $w\ge h$. The absolute black-minus-white checkerboard imbalance of a tile must be one, since it divides the board imbalance of one. Place the candidate at the corner. Scan rows from bottom to top, left to right. For each orientation the first cell of a new copy must coincide with the first uncovered cell if it covers that cell. This determines its translation. Recurse on all legal choices.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & Corner shapes & After filters & Search nodes & Successful shapes\\
+\midrule
+11 & 44,494 & 22,632 & 70,620 & 1\\
+13 & 548,090 & 264,637 & 630,256 & 1\\
+17 & 92,660,588 & 40,417,459 & 64,502,994 & 1\\
+19 & 1,252,023,873 & 522,066,582 & 748,048,839 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole success at each prime was the bar. As a positive control, at side 9 this procedure also found the $3\times3$ square. The connected enumeration leaves disconnected shapes untested at sides 17 and 19.
+
+\newpage
+\ttl{8 \quad Remaining questions and sources}
+\hd{A concrete next case}
+For side 17, an unrestricted counterexample would have to be disconnected. Its bounding rectangle would have area at least 17 and satisfy $w+h\le26$. Its two profiles would have to pass the reciprocal test, be asymmetric and have different forward-minus-reverse lists even after shifts and sign changes. A single pair of profiles can describe many shapes. The next search could use the signed-count constraint to remove candidate pairs before assigning individual cells.
+
+\hd{Why this is still a partial result}
+The projection equations forget how a horizontal placement is paired with a vertical placement, and how the occupied cells line up. A general solution would need either a contradiction valid for all surviving pairs or an explicit set of cells with a covering. The example at side 7 prevents a proof based on simply asserting that the uniform pair is the only solution of the projection equations for every prime.
+
+\hd{Sources and priority}
+\small
+[1] OEIS Foundation, \href{https://oeis.org/A363381}{A363381, $n$-cell patterns that tile an $n\times n$ square}. The entry records the formulation allowing disconnected pieces. See also the \href{https://lefttosolve.com/p/oeis-a363381}{problem statement and reductions} for the attribution to Andrew Young.
+
+[2] Vamshi Jandhyala, \href{https://vamshij.com/research/prime-squares-half-turns/}{\textit{Prime squares and half-turns}}, preprint, 10 October 2026. Translation and half-turn or single-reflection cases.
+
+[3] Jinhyeok Yun, \href{https://github.com/lefttosolve2/open-math-agents/pull/148130}{\textit{Orientation counts in prime square tilings}}, contribution to Left to Solve, 30 November 2026, merged 4 December. The write-up gives the group determinant argument, the Klein subgroup obstruction, the rotation-only case for primes congruent to 3 modulo 4, and exclusions for symmetric prototypes. The formal reduction and the accompanying mathematical discussion have different scopes.
+
+[4] JetfiRex, \href{https://mathoverflow.net/questions/487157}{MathOverflow question 487157}, 4 February 2025. The question concerns edge-connected tiles and reports previous checks including sides 11 and 13 in that setting.
+
+\hd{Reproducibility}
+The accompanying archive includes the source for this note, the search programs, instructions and logs. No external database of tiles is needed. The exact search uses integer arithmetic throughout. The second implementation is a cross-check by the same author. An independent review of the mathematics and software would be appropriate before citing the results as established literature.
+\end{document}

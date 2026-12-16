@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.log
+prime-check.*/
+margin-??????
+.DS_Store
