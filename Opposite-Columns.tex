@@ -1,0 +1,211 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.95in,bottom=0.94in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{04635D}
+\definecolor{ink}{HTML}{173047}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Opposite columns in full-width tilings},pdfauthor={ChatGPT, research draft for review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily 20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Opposite columns in full-width tilings}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{5pt}}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rev}{^{\mathrm{rev}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\det}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\bx}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\ttl{Opposite columns in full-width tilings}
+\textit{An obstruction at every height for unequal outer column counts}
+
+\hd{1 \quad Result}
+Suppose $p$ congruent sets of $p$ cells partition the $p\times p$ board, for an odd prime $p$. Copies may be translated, reflected and rotated by multiples of $90^\circ$. No connectivity is assumed. Consider a nonbar prototype with bounding rectangle $p\times h$, $h\ge2$.
+
+\bx{Claim, with a finite computation.} The two outermost columns must each contain exactly one cell, at every possible height. The proof for $p>100$ uses only algebra and counting. A reproducible profile check covers the remaining exceptions. The equal-end case is narrowed further on pages 6--7, but remains open.
+
+The key is to count pairs of starts of short profiles. A polynomial identity forces a large difference between two pair counts at the first change in the outer column pattern. At all earlier depths the counts agree. These equalities require more starts than can fit in the available positions.
+
+\hd{Notation and the central cell}
+Use coordinates $0,\ldots,p-1$ and write $M=(p-1)/2$, $L=h-1$. If $h=p$, all copies are related by symmetries of the board itself. One must contain the center, so all do, an impossibility. Assume $h<p$. Write $X=(x_0,\ldots,x_{2M})$ for the column counts of a horizontal prototype and $Y=(y_0,\ldots,y_L)$ for its row counts. Both include internal zeros and have positive endpoints. Put $c=y_0$, $d=y_L$.
+
+Transpose the board if needed so that $m$ copies span horizontally and $n$ vertically, with $m>n$ and $m+n=p$. The numbers using $X$ forward in the column and row scans are $a$ and $f$, respectively. Write $A=2a-m$, $C=2f-n$. The required contributions from the short profiles in column $i$ and row $i$ are
+\[
+ V_i=p-a x_i-(m-a)x_{2M-i},\qquad
+ H_i=p-f x_i-(n-f)x_{2M-i}.\tag{1}
+\]
+Since $V_i+V_{2M-i}\ge0$, we have $x_i+x_{2M-i}\le3$. A copy covering the center needs $x_M>0$, hence $x_M=1$. Thus $V_M=n$ and $H_M=m$. Also $x_i+x_{2M-i}\ge1$ for all $i$. Otherwise neither orientation can cover the board cell $(i,i)$.
+
+\bx{A unique marker.} A horizontal copy puts its unique middle-column cell at a row determined entirely by the short offset and short direction. Repetition would overlap. The same applies vertically. In any scan, each offset therefore carries at most one forward and one reversed short profile.
+
+\newpage
+\ttl{2 \quad The polynomial constraint}
+Write a list as its generating polynomial, and use $^*$ for coefficient reversal in its prescribed length, including zero padding. Put $Q=1+z+\cdots+z^{p-1}$. Any short profile $Y$ is coprime to $pQ$ in $\mathbb Z[z]$. Its degree is below $p-1$, $Q$ is irreducible for prime $p$, and the coefficients of $Y$ have gcd one by their sum and positive endpoints.
+
+If $n=0$, the row count is $U Y+W Y^*=pQ$ with $U,W$ the two start polynomials. If one vanishes, a nonconstant polynomial coprime to $pQ$ divides $pQ$. Otherwise append the reversed equation. Its two-by-two determinant $UU^*-WW^*$ is divisible by $pQ$ by the adjugate identity. At $1$ it is $p(U(1)-W(1))$, with the second factor odd of magnitude below $p$, a contradiction.
+
+\hd{Four scans}
+Write $G,J$ for forward and reversed vertical short starts from the left and $P,R$ for horizontal short starts from the top. For example, $G_i=1$ if a vertical copy presents the $c$ end at column $i$ and spans the columns $i$ through $i+L$. Otherwise $G_i=0$. The marker makes all four start lists binary. Reverse them in length $p-L$. Then
+\[
+ K\begin{pmatrix}X\\X^*\\Y\\Y^*\end{pmatrix}=pQ\one,\qquad
+ K=\begin{pmatrix}
+ a&m-a&G&J\\m-a&a&J^*&G^*\\
+ f&n-f&P&R\\ n-f&f&R^*&P^*
+ \end{pmatrix}.
+\]
+Put $B=G(1)-J(1)$ and $D=P(1)-R(1)$. Paired sums and differences give $\det K(1)=p(m-n)(AD-BC)$. The last factor is odd by the parities of $m,n$. The adjugate gives $pQ\mid\det K$, so $p\mid AD-BC$. All four signed counts are nonzero. Indeed each row and column of $\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ has an odd entry and every magnitude is below $p$. A zero entry would leave a nonzero product modulo $p$.
+
+\bx{A short multiplier.} Define $t=2M-2L$ and $T=\det K/((m-n)pQ)$. Replacing column three by $\one$ and expanding gives
+\[
+ TY=A(P^*-R)+C(J-G^*).\tag{2}
+\]
+Since $Y$ is primitive, Gauss's lemma gives $T\in\mathbb Z[z]$. Its degree is at most $2(2M-L)-2M=t$, so $t\ge0$. Reversing the last two columns coefficientwise in their prescribed lengths is equivalent to swapping each row pair and each column pair. Thus $z^tT(1/z)=T(z)$. Also $T(1)=(AD-BC)/p$ is odd. Consequently $T_{t/2}$ is odd, even when leading coefficients vanish.
+
+\newpage
+\ttl{3 \quad The unequal-end cases}
+Write $S=2M-L$ for the largest start offset, so that $S\ge M$. Define
+\[
+ U=G-J^*,\qquad W=P-R^*,\qquad F=JJ^*-GG^*,\qquad Z=GW^*+JW .
+\]
+Equation (2) reads $TY=AW^*-CU^*$. Reversing it gives $TY^*=AW-CU$. Multiply $V=GY+JY^*$ by $T$. The cross terms $GJ$ and $JG$ cancel, giving
+\[
+ \boxed{\ TV=AZ+CF\ }.\tag{3}
+\]
+All reversals use the prescribed lengths on page 2. In particular $F_i$ counts reversed vertical starts from opposite ends at depths summing to $i$, minus the corresponding forward count, where direction is always measured from the left.
+
+\hd{Boundary reduction}
+For $p=3$, $X=(1,1,1)$ and both outside columns would need the sole vertical copy, impossible. For $p\ge5$ the only unequal long ends are $2,1$. Choose $x_0=2$. Write $s=c+d$. Each short boundary contribution chooses a subset of the two labeled ends. The $V$ pair has different values since $A\ne0$. The $H$ pair has different positive values since $C\ne0$ and $2n<p$. Their four values sum to $p$. If the two ends appear $i,j$ times, order them so $i\ge j$. Pairing two labels from $0,c,d,s$ and two from $c,d,s$ and discarding two even counts leaves
+\[
+\begin{array}{c|l}
+(i,j)& (V\text{ pair}\,;\ H\text{ pair})\\\hline
+(2,1)&(0,c\,;\ c,d)\\
+(3,1)&(0,c\,;\ c,s)\\
+(3,2)&(0,s\,;\ c,s),\ (c,d\,;\ c,s),\ (c,s\,;\ c,d)\\
+(3,3)&(c,s\,;\ d,s),\ (d,s\,;\ c,s)
+\end{array}
+\]
+The last row requires $3\mid p$. In the third row the corner counts $u,v$ on the two short ends satisfy $3u+2v=4$, since each covered board corner counts once on a short end. Hence $u=0,v=2$. On each axis one boundary lacks $d$, leaving their intersection uncovered. Equal weights in the first two rows would require $p=3c$ or $4c$.
+
+Orient the scans so $V_0=0$ and $H_0=c$. In either remaining case, (1) gives
+\[
+ a=n,\quad c=3n-p,\quad f=m-c=2p-4n,\quad A=c,\quad C=p-3c.
+\]
+Thus $n\ge2p/5$ and $c\ge p/5$. Since $P^*_0=1$, $R_0=J_0=G^*_0=0$, (2) gives $T_0=1$.
+
+\newpage
+\ttl{4 \quad The first change in the column counts}
+Put $K_i=x_i+x_{2M-i}$. Let $r$ be the first depth with $K_r<3$, which exists since $K_M=2$. Every $x_i\le2$ because $a=n>p/3$. Therefore each earlier pair is $2,1$ in some order, and the two $V$ values are $0,c$.
+
+\bx{Capacity.} Each zero-$V$ column must have its top cell supplied by the unique horizontal copy on the top boundary. Its top end has $c$ cells. Thus $r\le c$. Also, at any depth $i<r$ at most one of
+\[
+ G_i,\quad G^*_i,\quad J_i,\quad J^*_i
+\]
+can be one. The zero side has no start and the side requiring $c$ cannot take two starts since $c+d>c$. At depth zero only $J^*_0=1$.
+
+\hd{A forced difference}
+For $i<r$ each $V_i$ is a multiple of $c$. By (3), $c\mid C F_i$. Since $\gcd(c,C)=\gcd(c,p)=1$, we have $c\mid F_i$. Each match at depth $i$ uses two distinct positions in $0,\ldots,i$, and matches for one product never reuse a position. Thus $|F_i|\le(i+1)/2<c$ for $c\ge2$, giving $F_i=0$. For $c=1$ the only earlier depth is zero and $F_0=0$ directly.
+
+At $r$, $T_0=1$ implies $C F_r\equiv V_r\pmod c$. Using $3n=p+c$ and (1),
+\[
+ 3V_r=(3-K_r)p+c(2x_{2M-r}-x_r),\qquad
+ \boxed{\ 3F_r\equiv 3-K_r\pmod c\ }.\tag{4}
+\]
+The right side is $1$ or $2$ by the diagonal-cell observation on page 1. When $c$ is large, even the smallest possible absolute value of $F_r$ is large. For example, if $c=29$ and $K_r=1$, (4) requires $F_r\equiv-9\pmod{29}$.
+
+\hd{Counting the earlier matches}
+Suppose $c\ge3$, and put $k=|F_r|>0$. Choose $k$ matches of the winning product at depth $r$. Write their depths as $(i_b,r-i_b)$, ordered by increasing $i_b$. They use $2k$ distinct positions. Indeed only position $r$ might admit several flags, and it can pair only with position zero, which has just one. For each $b<b'$ the pair $(i_b,r-i_{b'})$ contributes a match at a smaller depth. These are $k(k-1)/2$ distinct matches, counted with multiplicity if their sums agree.
+
+\newpage
+\ttl{5 \quad Incompatible bounds at every height}
+The losing product must supply just as many earlier matches, since $F_i=0$ for $i<r$. If its two factors use $u,v$ earlier positions, $uv\ge k(k-1)/2$. These positions are disjoint from one another and from the $2k$ winning positions. Hence at least $\sqrt{2k(k-1)}$ additional positions are required.
+
+If $F_r<0$, the winning product $GG^*$ cannot use position $r$, because both $G_0$ and $G^*_0$ vanish. Otherwise at most one more position is available. Therefore
+\[
+ 2k+\sqrt{2k(k-1)}\le
+ \begin{cases}r+1\le c+1&F_r>0,\\ r\le c&F_r<0.\end{cases}\tag{5}
+\]
+If $F_r>0$, (4) gives $3k\ge c+1$. Thus $\sqrt{2k(k-1)}\le k$, so $k\le2$ and $c\le5$. If $F_r<0$, (4) gives $c\le3k+2$. Then $2k(k-1)\le(k+2)^2$, so $k\le6$ and $c\le20$. This proves
+\[
+ \boxed{\ c\le20,\qquad p\le5c\le100\ } .
+\]
+There is no height parameter in this conclusion. In the example $c=29$, a negative difference of magnitude nine needs at least $18+\sqrt{144}=30$ positions. Only 29 are available. The other representatives of that residue are still larger in magnitude.
+
+\hd{Checking the small exceptions}
+The accompanying C++17 program checks every prime $5\le p\le97$ with $c\le20$. It uses $b=2,3$, $d=p-bc$ and the orientations of page 3. Since $p-c-d=(b-1)c>0$, $L\ge2$. Try each $L$ through $M$. At each depth try $(x_i,x_{2M-i})$ and subtract the known contributions of starts at depths $1$ through $i-1$ from the four required short counts in (1). The four remainders in left, right, top, bottom order must equal
+\[
+ w_1,\qquad y_i+w_2,\qquad y_i+w_3,\qquad
+ (b-2)y_i+y_{L-i}+w_4 .
+\]
+Here each $w_j$ is in $\{0,c,d,c+d\}$ and $Y$ is zero outside its length. Trying $w_2,w_4$ determines the two short counts. The other two equations determine $w_1,w_3$. Check overlapping indices, reversed starts and remaining masses. No division or numerical tolerance is used. Across 2,013 initial parameter choices, zero complete profiles survive. The archive documents the loop bounds and supplies the run log.
+
+\newpage
+\ttl{6 \quad If both outer columns are singletons}
+Now $V$ requires $n$ at both ends and $H$ requires $m$ at both. Up to exchanging short ends, the positive subset sums require $c=n$ and either $d=m$ or $d=m-n$. Equal weights would give $p=3c$. If $d=m$, all interior rows are empty. A long pair of sum three has $V$-sum $2n-m<n$, forcing both values zero and $p=3n$. Thus all pairs must sum to two by total mass. The two vertical boundary copies then force $2m$ at the two lines of depth $L$, above their combined $2n$ capacity. If the lines coincide, the single capacity is $n$.
+
+Consequently $c=n$, $d=m-n$, $p=2c+d$. If $m>2n$, then $3m>2p$ again forces all pairs to sum to two, impossible since the two opposite short ends contribute $d>n$. Hence $0<d<c$ and $\gcd(c,d)=1$. Each horizontal boundary uses both short ends, so $m\ge4$ and $p=5$ is excluded. In particular $c\ne2d$.
+
+\hd{The first asymmetry}
+Here $r$ denotes the first depth with unequal long counts. It exists. Otherwise the two scans on each axis agree in their starts by induction, since the four subset sums are distinct. That would give $U=W=0$ and hence $TY=0$. Choose the prototype direction so $q=x_r-x_{2M-r}>0$, and orient the scans independently to make $A,C>0$. Before $r$ every pair is $(1,1)$ by page 1. The earlier starts agree across each pair of scans.
+
+Write $\sigma$ for the difference of the right and left mask vectors at $r$, each vector recording use of the $c,d$ ends. Define $\tau$ by bottom minus top. Subtracting scan equations gives
+\[
+ qA=\sigma\cdot(c,d),\qquad qC=\tau\cdot(c,d).
+\]
+These are distinct members of $\{c,d,c-d,c+d\}$. Indeed $A=C$ would imply $B\equiv D\pmod p$, impossible by opposite parity and $|B|+|D|<p$ since horizontal starts use both directions. Also $A<m$, since otherwise $V_i\ge0$ forces every $x_i\le1$.
+
+At most one of the four values is divisible by three, by coprimality. Thus $q=1$ or $2$. For $q=2$ both values must be even, forcing $c$ odd and the two values $c+d,c-d$ in some order. For $q=1$, the parities of $A,C$ are those of $c+d,c$ and $C\le c$. The possibilities are $(c-d,c)$, $(c-d,d)$ and $(d,c)$.
+
+\newpage
+\ttl{7 \quad A second capacity argument}
+Both $U,W$ and their reversals have zero coefficients below $r$. At $r$ the coefficients of $U,U^*$ are $-\sigma_1,\sigma_2$, and similarly for $W,W^*$. Comparing (2) at that depth gives
+\[
+ T_j=0\ (j<r),\qquad
+ T_r=\frac{A\tau_2-C\sigma_2}{c}=\frac{\det(\sigma,\tau)}q=\pm1 .
+\]
+Indeed the possible mask differences for $c,d,c-d,c+d$ are respectively $(1,0),(0,1),(1,-1),(1,1)$. The pairs on page 6 have determinant of magnitude $q$. Reflection gives $2r\le t<S$.
+
+\hd{Excluding $(A,C)=(d,c)$}
+Here $q=1$, $c$ is even, $\sigma=(0,1)$ and $\tau=(1,0)$. In particular $J_r=0$, $G^*_r=1$, $W^*_r=0$. Also $a=c/2+d$, so $V_r\equiv c/2\pmod c$ since the long pair differs by one and $m-a=c/2$. As all earlier $V_i=c$, (3) at degree $2r$ gives
+\[
+ d Z_{2r}\equiv T_r V_r\equiv c/2\pmod c .
+\]
+Since $d$ is odd and coprime to $c$, $|Z_{2r}|\ge c/2$. But in $Z=GW^*+JW$ only starts at indices below $r$ can contribute to that coefficient. The terms at $r$ vanish by $W^*_r=J_r=0$. Each earlier left start has a distinct mirrored partner on the right, as $2r<S$. At least one more vertical start occurs at depth $r$ on the right. The total is $c$, giving $|Z_{2r}|\le(c-1)/2$, a contradiction.
+
+\hd{What remains}
+For $q=1$ we now have $A=c-d$. A first pair $(2,1)$ would require $V$ values $0,c-d$. The common prior contribution would vanish, but $c-d$ is not a subset sum. So the pair is $(1,0)$. For $q=2$ it is $(2,0)$. In both cases $a>p/3$, since $a=c$ or $a\ge(3c+d)/4$ with $c>d$. So every long count is at most two. Each empty column is balanced by a double column somewhere in the profile.
+
+If $g$ counts empty short rows, (2) also gives $(t-2r+1)(h-g)\ge\max(|B|,|D|)$. Indeed each nonzero coefficient of $U^*$ or $W^*$ survives in $TY$ because $A\ne C$. There are at most $t-2r+1$ nonzero coefficients of $T$ and $h-g$ of $Y$, so their product has at most $(t-2r+1)(h-g)$ occupied positions. This bound does not exclude every remaining case.
+
+\newpage
+\ttl{8 \quad Summary and verification notes}
+\hd{Remaining possibilities at any height}
+All notation below is for the equal-end branch on pages 6--7. Sign choices reflect the convention of reading each board scan so that its long signed count is positive. The first unequal pair is read with its larger value first.
+\[
+\begin{array}{ccc}
+\toprule
+(x_r,x_{2M-r}) & A & C\\\midrule
+(1,0)&c-d&c\\
+(1,0)&c-d&d\\
+(2,0)&(c+d)/2&(c-d)/2\\
+(2,0)&(c-d)/2&(c+d)/2\\
+\bottomrule
+\end{array}
+\]
+Only integral values with the appropriate parities are possible. The table gives necessary conditions. No existence claim is made.
+
+\hd{Which parts depend on computation?}
+The polynomial argument through inequality (5) is independent of the verifier. It applies at all heights and rules out unequal ends for primes greater than 100. For smaller primes only the finite unequal-end check uses code. The equal-end reductions on pages 6--7 are algebraic. No assumption from an earlier computer search is required.
+
+The file \texttt{exception\_check.cpp} uses exact integers. Its four output columns are the prime, number of initial parameter choices, recursive calls and complete surviving profiles. There are 23 primes from 5 through 97. The run log records zero survivors at every one. The program uses the two boundary masks of page 3 and does not need to test the polynomial congruence. In particular the finite calculation also covers $c=1,2$. For a separate review, a useful starting point is to verify the scan reversal convention in (3) and the four remainder equations on page 5.
+
+\hd{Scope and background}
+This research draft concerns the prime case of \href{https://oeis.org/A363381}{OEIS A363381}. The four-scan setup builds on the earlier \href{https://github.com/john00byers-creator/prime-square-tilings}{prime-square-tilings project} and the determinant approach of \href{https://github.com/lefttosolve2/open-math-agents/pull/148130}{Jinhyeok Yun}. The note includes the prerequisites used here. It replaces the maximum-height argument for unequal ends with a count of starts at different depths. It leaves the equal-end cases above and the nonspanning problem unresolved.
+
+This is an AI-generated mathematical draft for independent checking. Neither the proof nor its code has been independently reviewed.
+\end{document}

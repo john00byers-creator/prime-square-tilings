@@ -1,0 +1,4 @@
+r 13 k 4 completed prefixes before last test 0
+r 14 k 4 completed prefixes before last test 6
+r 17 k 5 completed prefixes before last test 0
+r 20 k 6 completed prefixes before last test 0

@@ -1,0 +1,225 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.95in,bottom=0.94in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{04635D}
+\definecolor{ink}{HTML}{173047}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Full-width tiles in prime squares},pdfauthor={ChatGPT, research draft for review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}DISCRETE GEOMETRY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\sffamily 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Full-width tiles in prime squares}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{5pt}}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rev}{^{\mathrm{rev}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\det}
+\newcommand{\ord}{\operatorname{ord}_p}
+\newcommand{\bx}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\ttl{How short must a full-width tile be?}
+\textit{Two incompatible gap bounds and a boundary calculation for five more heights}
+
+\hd{1 \quad Statement and scope}
+Partition a $p\times p$ board, for an odd prime $p$, into $p$ congruent sets of $p$ grid cells. Allow translations, quarter-turns and reflections, with no connectivity assumption. Suppose the smallest axis-aligned bounding rectangle of one tile has dimensions $p\times h$, where $h\ge2$. We exclude the following heights.
+\[
+\begin{array}{ll}
+\toprule
+\text{Method}&\text{Excluded heights}\\
+\midrule
+\text{Hand proof}& h\ge (p+1)/2\\
+\text{Additional computer-assisted check}&h=(p+1)/2-j,\quad 1\le j\le5\\
+\bottomrule
+\end{array}
+\]
+Thus the combined argument requires $h\le(p-11)/2$. It leaves smaller heights and shapes spanning neither dimension unresolved. This is an unreviewed research draft. The computer calculation checks necessary conditions on line counts. It never assigns individual cells to a tile.
+
+\hd{Profiles and orientations}
+Use coordinates $0,\ldots,p-1$ and write $M=(p-1)/2$, $L=h-1$. If $h=p$, all copies are related by symmetries of the board itself. One must contain the center, so all do, an impossibility. Assume $h<p$. Write $X=(x_0,\ldots,x_{2M})$ for the column counts of a horizontal prototype and $Y=(y_0,\ldots,y_L)$ for its row counts. Both include internal zeros and have positive endpoints. Put $c=y_0$, $d=y_L$.
+
+Transpose the board if needed so that $m$ copies span horizontally and $n$ vertically, with $m>n$ and $m+n=p$. The numbers using $X$ forward in the column and row scans are $a$ and $f$, respectively. Write $A=2a-m$, $C=2f-n$. The required contributions from the short profiles in column $i$ and row $i$ are
+\[
+ V_i=p-a x_i-(m-a)x_{2M-i},\qquad
+ H_i=p-f x_i-(n-f)x_{2M-i}.\tag{1}
+\]
+Since $V_i+V_{2M-i}\ge0$, we have $x_i+x_{2M-i}\le3$. A copy covering the center needs $x_M>0$, hence $x_M=1$. Thus $V_M=n$ and $H_M=m$.
+
+\bx{A unique marker.} A horizontal copy puts its unique middle-column cell at a row determined entirely by the short offset and short direction. Repetition would overlap. The same applies vertically. In any scan, each offset therefore carries at most one forward and one reversed short profile.
+
+\newpage
+\ttl{2 \quad The polynomial constraint}
+Write a list as its generating polynomial, and use $^*$ for coefficient reversal in its prescribed length, including zero padding. Put $Q=1+z+\cdots+z^{p-1}$. Any short profile $Y$ is coprime to $pQ$ in $\mathbb Z[z]$. Its degree is below $p-1$, $Q$ is irreducible for prime $p$, and the coefficients of $Y$ have gcd one by their sum and positive endpoints.
+
+If $n=0$, the row count is $U Y+W Y^*=pQ$ with $U,W$ the two start polynomials. If one vanishes, a nonconstant polynomial coprime to $pQ$ divides $pQ$. Otherwise append the reversed equation. Its two-by-two determinant $UU^*-WW^*$ is divisible by $pQ$ by the adjugate identity. At $1$ it is $p(U(1)-W(1))$, with the second factor odd of magnitude below $p$, a contradiction.
+
+\hd{Four scans}
+Write $G,J$ for forward and reversed vertical short starts from the left and $P,R$ for horizontal short starts from the top. Reverse start polynomials in length $p-L$. Then
+\[
+ K\begin{pmatrix}X\\X^*\\Y\\Y^*\end{pmatrix}=pQ\one,\qquad
+ K=\begin{pmatrix}
+ a&m-a&G&J\\m-a&a&J^*&G^*\\
+ f&n-f&P&R\\ n-f&f&R^*&P^*
+ \end{pmatrix}.
+\]
+Put $B=G(1)-J(1)$ and $D=P(1)-R(1)$. Paired sums and differences give $\det K(1)=p(m-n)(AD-BC)$. The last factor is odd by the parities of $m,n$. The adjugate gives $pQ\mid\det K$, so $p\mid AD-BC$. All four signed counts are nonzero. Indeed each row and column of $\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ has an odd entry and every magnitude is below $p$. A zero entry would leave a nonzero product modulo $p$.
+
+\bx{A short multiplier.} Define $t=2M-2L$ and $T=\det K/((m-n)pQ)$. Replacing column three by $\one$ and expanding gives
+\[
+ TY=A(P^*-R)+C(J-G^*).\tag{2}
+\]
+Since $Y$ is primitive, Gauss's lemma gives $T\in\mathbb Z[z]$. Its degree is at most $2(2M-L)-2M=t$, so $t\ge0$. Reversing the last two columns coefficientwise in their prescribed lengths is equivalent to swapping each row pair and each column pair. Thus $z^tT(1/z)=T(z)$. Also $T(1)=(AD-BC)/p$ is odd. Consequently $T_{t/2}$ is odd, even when leading coefficients vanish.
+
+\newpage
+\ttl{3 \quad All boundary cases}
+A boundary contribution from short profiles is a subset of the two labeled ends $c,d$, by the marker. Write $s=c+d$. At $p=3$ we have $m=2,n=1$, $X=(1,1,1)$ and both outside columns require a vertical copy. One such copy cannot meet both. Henceforth $p\ge5$.
+
+\hd{Long ends $1,1$}
+The two $V$ boundaries require $n$ each and the two $H$ boundaries $m$ each. The two different positive subset sums must be $c,d$ or $c,s$ after relabeling, with $c=n$ in either case. Equal weights would force $p=3c$.
+
+If $d=m$, every interior row is empty. A long pair of sum three would have $V$-sum $2n-m<n$, yet every positive contribution is at least $n$. Both values would be zero, forcing $p=3n$. So every pair has sum at most two and hence exactly two by the total. But the two boundary vertical copies contribute $m$ each at depths $L$ from their respective sides, exceeding the paired capacity $2n$ (or the single capacity $n$ if the lines coincide).
+
+\bx{Case I.} This leaves $c=n$, $d=m-n$. If $m>2n$, the long pair bound $m(x_i+x_{2M-i})\le2p$ again forces every pair to sum to two, impossible since $d>n$ at both inner lines. Equality $m=2n$ would force $p=3$. Thus $p/3<n<p/2$. Both $V$ ends use $c$ and both $H$ ends use $s$. Equation (2) gives $T_0=0$, impossible if $t=0$. Equivalently, the two $H$ boundaries would together force $2m$ cells onto the middle row.
+
+\hd{Long ends $2,1$ up to reversal}
+The two $V$ values differ since $A\ne0$. The two $H$ values differ since $C\ne0$ and both are positive since $2n<p$. Their four values sum to $p$ by (1). Let $i,j$ count uses of the two labeled ends, so $ic+jd=p$. Choose $i\ge j$. The table lists all cases after discarding two even counts. It follows by pairing two distinct labels from $0,c,d,s$ for $V$ and two from $c,d,s$ for $H$.
+\[
+\begin{array}{ccl}
+\toprule
+(i,j)&(V\text{ pair},H\text{ pair})&\text{Status}\\\midrule
+(2,1)&(0,c\,;\ c,d)&\text{Case II}\\
+(3,1)&(0,c\,;\ c,s)&\text{Case III}\\
+(3,2)&(0,s\,;\ c,s),\ (c,d\,;\ c,s),\ (c,s\,;\ c,d)&\text{Corner obstruction}\\
+(3,3)&(c,s\,;\ d,s),\ (d,s\,;\ c,s)&3\mid p\\
+\bottomrule
+\end{array}
+\]
+
+\newpage
+\ttl{4 \quad The corner obstruction}
+Let $u,v$ count the occupied prototype corners on the $c,d$ ends. Each board corner belongs to exactly one copy and is counted on exactly one short-profile side of that copy. Therefore $iu+jv=4$ with $0\le u,v\le2$.
+
+For $(3,2)$ we get $u=0,v=2$. Each pair in the table uses $d$ on exactly one side per axis. The other two sides meet at a corner that neither can supply. This also handles coincident weights. In the remaining two cases $c=d$ would force $p=3c$ or $4c$, impossible.
+
+Orient the scans so that $x_0=2$, $V_0=0$, $H_0=c$. The opposite $V$ value is $c$, so (1) gives
+\[
+ a=n,\qquad c=3n-p,\qquad f=m-c=2p-4n,\qquad n\ge 2p/5 .
+\]
+The left column is filled entirely by horizontal copies.
+
+\hd{Case II. $2c+d=p$}
+Here $2u+v=4$. The possibility $u=2,v=0$ covers the top right corner twice, from the top and the right. Thus $u=1,v=2$. All three cells at the two long extremes are corners. The top $c$ copy occupies both extreme cells of row $L$.
+
+If $t=0$, the bottom $d$ copy also needs an extreme cell there. If $0<t<L$, consider the leftmost cell of row $2L$. Its horizontal copy must have its other short end at $L$ or $3L$. The latter lies off the board. The former needs a free extreme cell on row $L$, and the top copy itself cannot reach $2L$. Thus this case is impossible whenever $3L>2M$.
+
+\hd{Case III. $3c+d=p$}
+Now $3u+v=4$ forces $u=v=1$. The top side uses one horizontal copy and the bottom uses two. At $t=0$ their opposite short ends all lie on row $M$. Each requires an extreme cell, and there are only two. This proves the hand exclusion independently of the gap calculation.
+
+If $0<t<L$, the two bottom copies fill both extremes of row $L+t$. Thus no horizontal copy can start at depth $t$ from the top. The leftmost cell of row $t$ must come from the unique noncorner cell on the two long extremes. Its distance from one short end is in $[1,t]$. This local restriction survives as the rectangle shrinks.
+
+\newpage
+\ttl{5 \quad Two incompatible gap counts}
+Here is a second proof for Case III at $t=0$. Write $g$ for the number of zero entries of $Y$. The opposite ends of the three boundary copies contribute $c+2d$ cells to the middle row. Since $H_M=m$, this gives
+\[
+ 7p-15n=c+2d\le p-n,\qquad
+ \boxed{\ 3p/7\le n<4p/9\ } .
+\]
+The strict upper bound uses $d=4p-9n>0$. Lower equality requires $p=7,n=3$. Neither argument below divides by the slack. Equivalently $c\ge2d$.
+
+\hd{The lower bound}
+All $m$ horizontal bounding rectangles meet the middle row. Compared with one cell per copy, the three specified copies contribute an excess of $c+2d-3$. Each zero contribution can offset only one unit. A given empty prototype row can reach the middle at most once per direction, by the marker. Consequently
+\[
+ 2g\ge c+2d-3=(p+5d-9)/3\ge(p-4)/3.\tag{3}
+\]
+
+\hd{The upper bound}
+Now $A=c$, $C=d$ and (2) at degree zero gives $T_0=1$. Thus $T=1$. Set $\alpha=P^*-R$, $\beta=J-G^*$. Then $Y=c\alpha+d\beta$, with each coefficient of $\alpha,\beta$ in $\{-1,0,1\}$. Since $c\ne d$, a nonzero $\beta$ coefficient forces an occupied row. The boundary starts give $\beta_0=0$, $\beta_L=1$.
+
+At $1$ we have $cD-dB=p$, hence $c(D+3B)=p(1+B)$. Since $0<c<p$, $D+3B$ is a multiple of $p$. It is odd and $|D+3B|\le m+3n<2p$, so $B=c-1$ or $-c-1$. Thus $\sum_j\beta_j=-B$ is $1-c$ or $1+c$. In the first case $\beta_L=1$ forces at least $c$ negative coefficients. In the second case at least $c+1$ coefficients are positive. Either way there are at least $c+1$ nonzero coefficients, plus the occupied row $0$ where $\beta_0=0$. Therefore
+\[
+ h-g\ge c+2,\qquad
+ \boxed{\ c+2d-3\le 2g\le c+d-3\ } .\tag{4}
+\]
+This requires $d\le0$, contradicting the positive endpoint. Integer rounding cannot close the gap. For $p=7$, (4) reads $1\le2g\le0$.
+
+\newpage
+\ttl{6 \quad What survives at smaller heights}
+With $t>0$, the middle band runs from row $L$ to row $L+t$. At any row $i$ in this band, exactly $t$ possible short offsets miss the row. Each offset allows at most two copies. Hence at most $2t+2g$ horizontal copies contribute zero there. If $b$ specified copies supply $s$ cells there, the other copies give
+\[
+ 2(g+t)\ge m-H_i+s-b.\tag{5}
+\]
+The same holds with $n,V_i$ for columns. This argument works even for zero contributions among the specified copies. In Case III use the top and bottom boundary copies at their respective opposite rows and add. With $K_L=x_L+x_{2M-L}$ this gives
+\[
+ 4(g+t)\ge n(K_L-2)+c+2d-3 .
+\]
+The earlier bound on $n$ from the middle row cannot simply be reused.
+
+\hd{An upper bound from occupied rows}
+In Case III let $q$ be the number of nonzero coefficients of $T$, at most $t+1$. The product $TY$ has at most $q(h-g)$ nonzero coefficients. Again each nonzero $\beta$ coefficient forces a nonzero coefficient of $TY$, as $c\ne d$. We still have $\beta_0=0$ and $\beta_{L+t}=1$, with $(TY)_0=c$. Thus
+\[
+ q(h-g)\ \ge\ 2+|B+1|,\qquad B=\pm c-T(1).\tag{6}
+\]
+Indeed the remaining $\beta$ coefficients sum to $-B-1$, and $c(D+3B)=p(T(1)+B)$ gives the second assertion as on page 5. Formula (6) recovers the upper bound at $t=0$.
+
+\hd{Empty columns}
+Write $e$ for the number of zeros in $X$. Then
+\[
+ e=\sum_i\max(x_i-1,0),\quad
+ e\ge\#\{i<M:x_i+x_{2M-i}=3\},\quad
+ p\le (p-e)(h-g).
+\]
+The first equality is mass balance, the second counts at least one excess in each such pair, and the third counts available cells. A whole pair of empty columns forces $V_i=V_{2M-i}=H_i=H_{2M-i}=p$. More locally, any selected set of $r$ rows contains at most $\sum_i\min(r,x_i)$ cells, by counting in each column. These tests link the two gap counts without a connectivity assumption. Alone they need not force a contradiction.
+
+\newpage
+\ttl{7 \quad Checking five successive heights}
+For $p>67$ and $t=2,4,6,8,10$, we have $L=M-t/2\ge30$. Case II is excluded on page 4. In Cases I and III we inspect depths $0$ to $12$ only. The two ends of each profile remain disjoint. No list of primes above 67 is needed.
+
+\hd{How to reconstruct the calculation}
+Each scan carries a mask $0,1,2,3$ for neither start, forward only, reversed only, or both. Write $w_b(u,v)$ for its selected sum, $W_b=w_b(c,d)$, and $F_i$ for the four masks at depth $i$ in left, right, top, bottom order. Start with
+\[
+\begin{array}{c|ccc}
+ & F_0 &(c,d)&T_0\\\hline
+\mathrm{I}&(1,1,3,3)&(n,p-2n)&0\\
+\mathrm{III}&(0,1,1,3)&(3n-p,4p-9n)&1 .
+\end{array}
+\]
+Try each $(x,y)=(x_i,x_{2M-i})$ with $x+y\le3$. For scan $k$ the new variables $u=y_i$, $v=y_{L-i}$ must satisfy
+\[
+ w_{F_{0,k}}(u,v)+W_{F_{i,k}}
+ =p-\frac{N(x+y)+S(x-y)}2
+ -\sum_{j=1}^{i-1}w_{F_{j,k}}(y_{i-j},y_{L-i+j}),
+\]
+with $(N,S)=(m,A),(m,-A),(n,C),(n,-C)$ in order. Try the masks, solve for $u,v$ from two equations and check the others. Require nonnegative counts and enough unassigned mass. Case III has $(A,C)=(c,d)$.
+
+In Case I choose the prototype direction so the first unequal pair has $x>y$, then the two board directions independently so $A,C>0$. Before that pair the masks agree across opposite scans by induction, since all four subset sums are distinct. At the first difference, subtract the equations to get
+\[
+ A=(W_{F_{i,2}}-W_{F_{i,1}})/(x-y),\qquad
+ C=(W_{F_{i,4}}-W_{F_{i,3}})/(x-y).
+\]
+The prior terms cancel. Before this depth (2) forces $T_i=0$, so the first difference must occur by $t/2$. Formula (2) determines every subsequent $T_i$ by subtracting earlier terms of $TY$ and dividing by $c$. Enforce integrality, reflection about $t/2$, oddness at $t/2$ and vanishing after $t$.
+
+\newpage
+\ttl{8 \quad Checks, exceptions and audit trail}
+At depth $t/2$ the opposite ends of those starts land at the center. Their sums with $c,d$ interchanged must fit $n,m$ on the corresponding scans. In Case III, the top starts at $i$ and bottom starts at $t-i$ require at most two extreme cells in row $L+i$. Also try the distance $k\in[1,t]$ of the extra cell on page 4 from either end. Its prototype row must be occupied. At each scanned outer row $j$ the number of horizontal extreme cells equals the number of starts there plus the starts at $j-k$ presenting that end, taking negative indices as zero. This number lies in $[1,2]$ because the left column has no vertical cell. The other distance exceeds 12.
+
+\hd{Exact arithmetic for the infinite range}
+The Python check represents each count as $(a p+b n)/12$ with integer coefficients. All divisions are checked. Inequalities narrow a rational interval for $n/p$. A nonidentity equality that holds inside it requires $n/p=-a/b$. Its reduced denominator must equal $p$, since $0<n<p$ and $p$ is prime. The program stops on any unhandled prime denominator above 67, including collapsed intervals. For a possible coefficient $T_i$ given by a linear form divided by $c$, it tests exact proportionality or checks all exceptional integer values using $c\ge p/5$. Run with assertions enabled.
+\[
+\begin{array}{c|rrrrr}
+\toprule
+t&2&4&6&8&10\\\midrule
+\text{First empty depth, I}&2&4&6&8&10\\
+\text{First empty depth, III}&4&6&8&12&12\\
+\bottomrule
+\end{array}
+\]
+For $5\le p\le67$ the C++ check instead tries $n,a,f$ and endpoint weights, scans paired profiles inward, and enforces reversed masks at overlapping starts. It tries every remaining short count allowed by the unassigned mass. It finds zero candidates at each prime. The case $p=3$ is on page 3. The archive includes both programs, instructions and run logs. This is a reproducible calculation subject to code and proof review.
+
+\hd{Context}
+\small
+The question is Andrew Young's prime case of \href{https://oeis.org/A363381}{OEIS A363381}. The starting determinant method is related to Jinhyeok Yun's \href{https://github.com/lefttosolve2/open-math-agents/pull/148130}{orientation-count argument}. The four-scan setup extends the earlier \href{https://github.com/john00byers-creator/prime-square-tilings}{prime-square-tilings project note}. The present proof is self-contained. No priority claim or general solution is intended.
+\end{document}
