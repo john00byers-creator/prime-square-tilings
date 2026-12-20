@@ -1,12 +1,22 @@
 # Prime square tilings · OEIS A363381
 
-**Research draft for independent review · 16 December 2026**
+**Research drafts for independent review · 20 December 2026**
 
 Can a square of odd prime side $p$ be tiled by $p$ congruent sets of $p$ unit cells using a shape other than a straight strip? Copies may be translated, rotated by multiples of 90 degrees or reflected. The cells of a tile may even be disconnected. **The general conjecture remains open in this work.**
 
-[Read the eight-page paper](Prime-Square-Research.pdf) · [Reproduce the searches](REPRODUCING.md) · [Inspect the original logs](logs/) · [Read the LaTeX source](Prime-Square-Research.tex)
+[Read the original paper](Prime-Square-Research.pdf) · [Reproduce the searches](REPRODUCING.md) · [Inspect the original logs](logs/) · [Read the LaTeX source](Prime-Square-Research.tex)
 
-## What the searches found
+## Full-width tiles · 20 December 2026
+
+Suppose a nonbar tile spans the board horizontally. **Can its two outer columns contain different numbers of cells?** The latest draft argues that each must contain exactly one cell. The argument applies at every height. For primes above 100 it uses a counting proof. For the remaining exceptions a verifier found no surviving profiles across 2,013 starting choices.
+
+- [Opposite columns in full-width tilings](Opposite-Columns.pdf) gives the argument and lists the four remaining cases on page 8.
+- [How short must a full-width tile be?](Full-Width-Tiles.pdf) excludes the maximum height by hand and the next five heights with a computer-assisted check.
+- [Audit notes and reproduction guide](FULL-WIDTH.md) links the sources and explains how to rerun the checks.
+
+Both notes are AI-generated research drafts for independent review. The equal-end case and tiles spanning neither dimension remain unresolved. We especially welcome checks of the counting argument on pages 4–5 of *Opposite columns*.
+
+## Original searches
 
 | Allowed tiles | Odd prime sides checked | Only successful shape |
 | --- | --- | --- |
