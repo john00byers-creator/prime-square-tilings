@@ -1,20 +1,26 @@
 # Prime square tilings · OEIS A363381
 
-**Research drafts for independent review · 20 December 2026**
+**Research drafts for independent review · 21 December 2026**
 
 Can a square of odd prime side $p$ be tiled by $p$ congruent sets of $p$ unit cells using a shape other than a straight strip? Copies may be translated, rotated by multiples of 90 degrees or reflected. The cells of a tile may even be disconnected. **The general conjecture remains open in this work.**
 
 [Read the original paper](Prime-Square-Research.pdf) · [Reproduce the searches](REPRODUCING.md) · [Inspect the original logs](logs/) · [Read the LaTeX source](Prime-Square-Research.tex)
 
-## Full-width tiles · 20 December 2026
+## Full-width tiles · 21 December 2026
 
-Suppose a nonbar tile spans the board horizontally. **Can its two outer columns contain different numbers of cells?** The latest draft argues that each must contain exactly one cell. The argument applies at every height. For primes above 100 it uses a counting proof. For the remaining exceptions a verifier found no surviving profiles across 2,013 starting choices.
+**Verified in Lean for primes $p > 100$.** If a tile spans the full width of the square, its first and last columns must each contain exactly one cell. This holds at every height, even for disconnected tiles.
+
+[Read the three-page proof](Two-Scan-Proof.pdf) · [Browse the Lean project](Lean/) · [Inspect the theorem](Lean/Main.lean) · [Download the project ZIP](Opposite-Columns-Geometry.zip)
+
+The two column scans give a direct proof without a determinant. The Lean theorem `Opposite.full_width` starts from exact coverage of each board cell by oriented copies of the tile. To reproduce the check, run `sh check.sh` in the [Lean directory](Lean/) with Lean 4.19.0. The [reference log](Lean/check.txt) lists the axioms used.
+
+**Smaller primes.** The earlier draft treats $p=3$ separately. For primes from 5 through 97, the [C++ search](exception_check.cpp) found [no surviving unequal-end profiles](exception-results.txt) across 2,013 starting choices. That computation is outside the Lean proof.
 
 - [Opposite columns in full-width tilings](Opposite-Columns.pdf) gives the argument and lists the four remaining cases on page 8.
 - [How short must a full-width tile be?](Full-Width-Tiles.pdf) excludes the maximum height by hand and the next five heights with a computer-assisted check.
 - [Audit notes and reproduction guide](FULL-WIDTH.md) links the sources and explains how to rerun the checks.
 
-Both notes are AI-generated research drafts for independent review. The equal-end case and tiles spanning neither dimension remain unresolved. We especially welcome checks of the counting argument on pages 4–5 of *Opposite columns*.
+**Still open.** Can a nonbar tile with one cell in each outer column tile the square? What if the tile spans neither dimension? We welcome independent review of the [geometric model](Lean/Strips.lean) and the finite search.
 
 ## Original searches
 
@@ -57,4 +63,4 @@ Please open an issue with references, a specific proof step or a reproducible ex
 
 This project investigates Andrew Young's conjecture as recorded in [OEIS A363381](https://oeis.org/A363381) and [Left to Solve](https://lefttosolve.com/p/oeis-a363381). The draft builds on [Vamshi Jandhyala's polynomial argument](https://vamshij.com/research/prime-squares-half-turns/) and [Jinhyeok Yun's orientation determinant work](https://github.com/lefttosolve2/open-math-agents/pull/148130). A [MathOverflow discussion](https://mathoverflow.net/questions/487157) concerns the connected version.
 
-OpenAI ChatGPT/Codex generated the mathematical arguments, wrote and ran the search code, and prepared the manuscript in response to a user-directed investigation. The logs are outputs of those runs. No independent human verification, formal proof, priority or peer review is claimed.
+OpenAI ChatGPT/Codex generated the mathematical arguments, wrote and ran the search code, and prepared the manuscript in response to a user-directed investigation. The logs are outputs of those runs. The formal verification covers the full-width result for primes above 100. No independent human verification, priority or peer review is claimed.
