@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Opposite.lean
+'Opposite.bound_from_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.control' depends on axioms: [propext, Quot.sound]
+Checking Bridge.lean
+Checking Strips.lean
+Checking Board.lean
+Checking Cutoff.lean
+Checking Symmetry.lean
+Checking Corners.lean
+Checking Reduction.lean
+Checking Main.lean
+'Opposite.Board.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Opposite.full_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tests.lean
+'Opposite.Tests.bar_control' depends on axioms: [propext, Classical.choice, Quot.sound]

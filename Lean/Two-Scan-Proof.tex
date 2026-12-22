@@ -1,0 +1,93 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.96in,top=0.95in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{ink}{HTML}{172F46}
+\hypersetup{pdftitle={Opposite columns from two scans},pdfauthor={ChatGPT, research draft for review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}DISCRETE GEOMETRY \quad / \quad PROOF NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{sea}Opposite columns from two scans}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\ /\ 3}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1}\par\vspace{3pt}}
+\newcommand{\tagline}[1]{{\sffamily\small\color{sea}#1}\par}
+\newcommand{\bx}[1]{\textbf{\color{ink}#1}}
+\begin{document}
+\ttl{Opposite columns from two scans}
+\tagline{A determinant-free proof for the large-prime part of the full-width problem}
+\bx{Theorem.} Let $p>100$ be prime. Suppose $p$ congruent copies of a set of grid cells partition a $p\times p$ board. Copies may be translated and transformed by any symmetry of the square. If the prototype has bounding rectangle $p\times h$, then its first and last columns each contain exactly one cell. No connectivity is required.
+
+This note gives a direct proof of the large-prime bound in \emph{Opposite Columns in Full-Width Tilings}. The companion Lean theorem is \texttt{Opposite.full\_width}. The new step is to eliminate one short profile using just the two column scans. We also replace the determinant argument for asymmetry by uniqueness of the start choices.
+
+\hd{1\quad What the board tells us}
+Index coordinates from $0$ through $p-1$, write $p=2M+1$, and put $L=h-1$. If $h=p$, every copy is a square symmetry of the prototype. A copy must cover the center, so all do, which is impossible. Otherwise transpose the board if necessary to get $m>n$ horizontal and vertical copies respectively, with $m+n=p$. Each copy spans its entire long axis. Its only translation is a short offset from $0$ through $p-1-L$.
+
+Write $X=(x_i)$ for the column counts of the horizontal prototype and $Y=(y_j)_{j=0}^L$ for its row counts. Put $c=y_0$ and $d=y_L$. Both are positive. Let $a$ horizontal copies and $f$ vertical copies use the forward long direction. For $i'=p-1-i$ the vertical contribution to column $i$ and the horizontal contribution to row $i$ are
+\[
+ V_i=p-a x_i-(m-a)x_{i'},\qquad
+ H_i=p-f x_i-(n-f)x_{i'}.
+\]
+Since $V_i+V_{i'}\ge0$ and $m>p/2$, we get $x_i+x_{i'}\le3$. If both counts vanished then neither orientation could cover $(i,i)$. Thus $x_M=1$. At a fixed short offset and short direction, two copies with the same spanning axis would share this middle cell, even if their long directions differed. Every short start count is therefore zero or one.
+
+\hd{2\quad Uniqueness forces asymmetry}
+Suppose the long ends are unequal. They must be $2,1$ in some order. The four contributions $V_0,V_{p-1},H_0,H_{p-1}$ sum to $p$. Each is a subset sum of the two labeled weights $c,d$, and both $H$ values are positive since $2n<p$. If $c=d$, then $p$ is $c$ times an integer between two and eight, impossible.
+
+As $0,c,d,c+d$ are distinct, a short scan uniquely specifies its starts. At each depth subtract the known contributions of earlier starts. The residual identifies the new subset. If $a=m-a$, then $V$ reads identically from both sides. Hence its forward starts are precisely the reflections of its reversed starts, so $n$ is even. But $m=2a$ is even too. Similarly $f=n-f$ is impossible using $H$. Thus the two $V$ boundary values differ, as do the two $H$ values.
+
+\newpage
+\ttl{Which boundary patterns survive?}
+\tagline{The four corner cells restrict the total number of short ends}
+Let $i,j$ count uses of the two short ends among the four boundary contributions. Relabel the ends to have $i\ge j$. Then $p=ic+jd$. The two different positive horizontal contributions together must use both labels, so $j\ge1$. The vertical pair uses at least one label, giving $i+j\ge3$.
+
+If $i=4$, each pair must use the second label exactly once to distinguish its two values. Then $j=2$ and $p$ is even. This leaves $i\le3$. The pairs $(2,2)$ and $(3,3)$ violate primality. There are three possibilities left.
+
+\hd{3\quad Why $(3,2)$ fails}
+Write $u,v$ for the numbers of prototype corner cells on the two short ends. Each occupied board corner is contributed by exactly one copy on its short boundary. Therefore
+\[
+                  iu+jv=4.
+\]
+For $(3,2)$ this gives $u=0$, $v=2$. Each axis must have at least one boundary missing the second label. Indeed, if both boundaries on one axis used it, those two masks would have to differ in the first label. The other axis would then use the first label twice and the second label zero times, contradicting distinctness. At the intersection of the two boundaries missing the second label no copy can supply the corner.
+
+\hd{4\quad Normalization and capacity}
+We have $(i,j)=(2,1)$ or $(3,1)$, so $p=bc+d$ with $b=2$ or $3$. The horizontal pair needs the single occurrence of the second label. The vertical pair must therefore be $0,c$, and at least one horizontal boundary contributes exactly $c$. Choose the zero boundary on the left and the horizontal boundary of weight $c$ on top. Label the long direction so that $x_0=2$. The column equations now yield
+\[
+       a=n,\qquad 3n=p+c,\qquad
+       V_i=p-nx_i-(p-2n)x_{i'}.
+\]
+Since the vertical copies supply at most $2n$ cells on top, $p-c\le2n$. Hence $2p\le5n$, or equivalently $p\le5c$. In particular $c>20$ under our assumption. Also $c<p$ and $\gcd(c,p)=1$.
+
+Let $r$ be the first depth with $x_r+x_{r'}<3$. Such a depth exists since $x_M=1$. As $3n>p$, every $x_i\le2$. Before $r$, the two counts are $2,1$ in some order and the opposite vertical contributions are $0,c$.
+
+Here $r$ counts the layers strictly before the first change. Each zero-contribution column needs its top cell supplied horizontally. The $r$ columns so obtained are distinct since $r\le M$, and the entire horizontal supply on top is $c$. Thus $r\le c$. At each earlier depth there is at most one short start across the two column scans together. The zero side allows none, and two starts would cost $c+d>c$ on the other side.
+
+\newpage
+\ttl{The two-scan identity and the cutoff}
+\tagline{Subtracting the column scans removes the forward short profile}
+Use generating polynomials with reversal $^*$ in the prescribed lengths, including zero padding. Let $G,J$ record vertical starts from the left using $Y,Y^*$ respectively. Their length is $p-L$. Put $K=J^*$ and $D=G^*$, the corresponding lists read from the right. Then
+\[
+ V=GY+JY^*,\qquad V^*=KY+DY^*,\qquad
+ \boxed{KV-GV^*=Y^*F,\quad F=JK-GD.}
+\]
+Here $K_0=1$ and $G_0=J_0=D_0=0$. The constant term of $Y^*$ is $d\equiv p\pmod c$.
+
+\hd{5\quad The first nonzero difference}
+For $i<r$, all scan coefficients through $i$ are multiples of $c$. By induction the earlier coefficients of $F$ are multiples of $c$, so the identity gives $dF_i\equiv0\pmod c$. Since $\gcd(d,c)=1$, we get $c\mid F_i$. In each product every match uses two distinct start positions, with no position reused at a fixed depth. Thus $|F_i|\le(i+1)/2<c$, forcing $F_i=0$.
+
+At depth $r$, the left side reduces to $V_r$ modulo $c$, so $pF_r\equiv V_r$. Set $s=3-x_r-x_{r'}\in\{1,2\}$. Substituting $3n=p+c$ gives $3V_r=ps+c(2x_{r'}-x_r)$, hence
+\[
+                       3F_r\equiv s\pmod c.
+\]
+
+\hd{6\quad Counting the earlier matches}
+Put $k=|F_r|>0$. Choose $k$ matches from the larger product, written as $(i_a,r-i_a)$ with the $i_a$ strictly increasing. They use $2k$ distinct positions. Even if several flags occur at $r$, only one can pair with position zero. For $a<b$ the crossed pair $(i_a,r-i_b)$ contributes at a smaller depth. These are $k(k-1)/2$ distinct matches counted with multiplicity.
+
+Since $F_i=0$ below $r$, the other product must supply as many earlier matches. If its factors use $u,v$ earlier positions, then $uv\ge k(k-1)/2$. They require $u+v\ge\sqrt{2k(k-1)}$ extra positions, disjoint from the selected ones.
+
+When $F_r>0$, at most $r+1\le c+1$ positions are available. The congruence gives $3k\ge c+1$. Hence $\sqrt{2k(k-1)}\le k$, so $k\le2$ and $c\le5$.
+
+When $F_r<0$, neither factor of $GD$ can use position $r$, since both vanish at zero. Now $2k+\sqrt{2k(k-1)}\le r\le c\le3k+2$. Squaring gives $2k(k-1)\le(k+2)^2$, so $k\le6$ and $c\le20$. Both signs contradict $p>100$. $\square$
+
+\tagline{Scope\quad The finite check for smaller primes and the remaining equal-end problem are separate.}
+\end{document}
